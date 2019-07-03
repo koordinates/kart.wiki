@@ -5,7 +5,8 @@ A **repository** is a version controlled data store. It exists as a file system 
 ### Create a Repository from a GeoPackage
 
 **`snow import-gpkg --repo=<repository> <geopackage> <table>`**
-**`snow import-gpkg --list-tables <geopackage>`***
+
+**`snow import-gpkg --list-tables <geopackage>`**
 
 This command creates a new repository and imports a single table from the supplied GeoPackage.
 
