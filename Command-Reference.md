@@ -61,9 +61,9 @@ Commits any changes that have been made to the working copy that have not yet be
 
 Resets any changes (additions, deletions, modifications) in the working copy to the state of the last commit.
 
-### Branching and Merging
+## Branching and Merging
 
-## Create a Branch
+### Create a Branch
 
 **`snow checkout -b <branch>`**
 
@@ -71,13 +71,13 @@ Creates a new branch, and switches the current working copy to the the new branc
 
 * `-b <branch>` Specifies the name of the new branch.
 
-## Delete a Branch
+### Delete a Branch
 
 **`snow branch -d <branch>`**
 
 Deletes the branch.
 
-## Merge a Branch
+### Merge a Branch
 
 Merging two branches combines the changes from both branches to produce a new state and history.
 
