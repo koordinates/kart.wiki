@@ -4,7 +4,8 @@ A **repository** is a version controlled data store. It exists as a file system 
 
 ### Create a Repository from a GeoPackage
 
-**`snow import-gpkg [--repo=<repository> | --list-tables] <geopackage> <table>`**
+**`snow import-gpkg --repo=<repository> <geopackage> <table>`**
+**`snow import-gpkg --list-tables <geopackage>`***
 
 This command creates a new repository and imports a single table from the supplied GeoPackage.
 
@@ -15,7 +16,7 @@ This command creates a new repository and imports a single table from the suppli
 
 ```
 snow import-gpkg --list-tables my-data-store.gpkg
-snow import-gpkg --repo=./my-new-repository.snow/ my-data-store.gpkg my-table
+snow import-gpkg --repo=./my-new-repository.snow/ my-data-store.gpkg my_table
 ```
 
 ### Clone Existing Repositories
@@ -29,7 +30,7 @@ Copies a repository into a newly created directory and automatically adds remote
 
 ## Managing Working Copies
 
-A **working copy** is a snapshot of the data contained in the repository in a specially structured GeoPackage. The working copy of the data is the data you can view & edit in your GIS of choice.
+A **working copy** is a snapshot of the data contained in the repository in a specially structured GeoPackage. The working copy of the data is the data you can view & edit in your GIS tool of choice.
 
 ### Create a Working Copy
 
@@ -39,17 +40,17 @@ Creates a new GeoPackage with repository tracking data and imports the specified
 
 * `--working-copy=<geopackage>` The path to a new GeoPackage working copy that will be created by `checkout`.
 * `--layer=<table>` The name of the table to be checked out into the working copy.
-* `refish` By default the latest `master` copy of the data is checked out. `refish` can refer to alternative branches, tags or specific trees to be checked out instead.
+* `refish` By default the latest `master` branch of the data is checked out. `refish` can refer to alternative branches, tags or specific commits to be checked out instead.
 
 ### Query the State of a Working Copy
 
 **`snow status`**
 
-Displays the current branch and lists the number of uncommitted additions, modifications and deletions in the current working copy.
+Displays the current branch state and lists the number of uncommitted additions, modifications and deletions in the current working copy.
 
 ### Commit Changes to a Working Copy
 
-**`snow commit (-m | --message) <message>`**
+**`snow commit -m "<message>"`**
 
 Commits any changes that have been made to the working copy that have not yet been committed.
 
