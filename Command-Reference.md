@@ -49,6 +49,21 @@ Creates a new GeoPackage with repository tracking data and imports the specified
 
 Displays the current branch state and lists the number of uncommitted additions, modifications and deletions in the current working copy.
 
+#### Example
+
+```
+$ snow status
+On branch master
+
+Changes in working copy:
+  (use "snow commit" to commit)
+  (use "snow reset" to discard changes)
+
+    modified:   4 features
+    new:        8 features
+    deleted:    11 features
+```
+
 ### Commit Changes to a Working Copy
 
 **`snow commit -m "<message>"`**
