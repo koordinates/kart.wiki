@@ -2,7 +2,7 @@ Welcome to the Snowdrop documentation. Snowdrop is a tool for applying version c
 
 ## Reporting Bugs & Feature Suggestions
 
-Please report bug and feature suggestions to the Snowdrop issue tracker here:
+Please report bugs and feature suggestions to the Snowdrop issue tracker here:
 
   * https://github.com/koordinates/snowdrop/issues
 
