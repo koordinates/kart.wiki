@@ -95,3 +95,5 @@ Created spatial index in 1.0s
 Remember that the *repository* is the folder path `wellington-buildings.snow/`. This is the location where you should run your `snow` commands to manage your repository, checkouts, branches, etc. The working copy is your tracked data - i.e. the data you can view & modify.
 
 Open QGIS and find the tutorial folder in the file browser. Open `working-copy.gpkg` and add the `wellington-building-outlines` layer. QGIS will display the layer content.
+
+![](/assets/basic-tutorial-1.png)
