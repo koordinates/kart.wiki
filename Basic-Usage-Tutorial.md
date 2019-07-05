@@ -96,4 +96,4 @@ Remember that the *repository* is the folder path `wellington-buildings.snow/`. 
 
 Open QGIS and find the tutorial folder in the file browser. Open `working-copy.gpkg` and add the `wellington-building-outlines` layer. QGIS will display the layer content.
 
-![](/assets/basic-tutorial-1.png)
+![](assets/basic-tutorial-1.png)
