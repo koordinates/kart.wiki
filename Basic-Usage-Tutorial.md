@@ -4,7 +4,7 @@
 * Wellington Building Outlines Example Data. [Download ZIP](assets/wellington-building-outlines.gpkg.zip)
 * Snowdrop. [Quick Guide](Quick-Guide)
 
-In this tutorial we are working with a data set of Wellington City building outlines, published by Land Information New Zealand. You should be comfortable with basic terminal commands.
+In this tutorial we are working with a data set of Wellington City building outlines, published by Land Information New Zealand. You should be familiar with basic terminal commands and QGIS editing functions.
 
 Create or choose an empty folder for this tutorial and copy the example GeoPackage into your tutorial folder. For example:
 
@@ -78,7 +78,7 @@ Decide on a name and location for your working copy GeoPackage. While the workin
 You also need to specify the table to check out:
 
 ```
-snow checkout --working-copy=../working-copy.gpkg --layer=wellington_building_outlines
+$ snow checkout --working-copy=../working-copy.gpkg --layer=wellington_building_outlines
 Checkout wellington_building_outlines@HEAD to ../working-copy.gpkg as GPKG ...
 Commit: 6f9ffbdae9daaf58cc73e396ae4af405918cfbbb Tree: b6293c3bf1fa9965ad78b7352364a7cdb33ee1d4
 Creating features...
@@ -97,3 +97,89 @@ Remember that the *repository* is the folder path `wellington-buildings.snow/`. 
 Open QGIS and find the tutorial folder in the file browser. Open `working-copy.gpkg` and add the `wellington-building-outlines` layer. QGIS will display the layer content.
 
 ![](assets/basic-tutorial-1.png)
+
+## Making and Committing Changes
+
+A "commit" is another word for saving a change in your data to the repository. One commit can contain any number of changes - modifications, additions and deletions.
+
+In QGIS, select the `wellington_building_outlines` layer and toggle editing on. Select a feature and open the attributes table and change a value. In this example, we select a stadium and modify the `use` from `Unknown` to  `Stadium`.
+
+![](assets/basic-tutorial-2.png)
+
+Once you have edited the feature, save the layer edits and toggle layer editing off.
+
+From your terminal, use `snow status` to see the effect of the edit.
+
+```
+$ snow status
+On branch master
+
+Changes in working copy:
+  (use "snow commit" to commit)
+  (use "snow reset" to discard changes)
+
+    modified:   1 feature
+```
+
+Snowdrop reports a single modified feature. We can see the detail of the change with `snow diff`.
+
+```
+$ snow diff
+--- 1bd09115-7217-4aba-958b-422da5325f06
++++ 1bd09115-7217-4aba-958b-422da5325f06
+                                       fid = 4381
+-                                      use = Unknown
++                                      use = Stadium
+```
+
+Once you've checked that the change looks correct, you can commit the change to the repository with `commit`. You need to provide a commit message - a human readable description of the change.
+
+```
+$ snow commit -m "Updated stadium usage attribute for the Snowdrop usage tutorial."
+Δ wellington_building_outlines/features/1bd0/1bd09115-7217-4aba-958b-422da5325f06/use
+Writing tree...
+Tree sha: 95c267baab7c8c9f443a339a23bfdc9503d6572a
+Committing...
+Commit: b13e49b4728fa329515b325c4884da35c71824e3
+```
+
+Your change has now been saved in the history of your repository. Running `status` will show the new 'clean' state of your working copy:
+
+```
+$ snow status
+On branch master
+
+Nothing to commit, working copy clean
+```
+
+## Resetting Changes
+
+Snowdrop provides a simple method to undo the changes you've made since your last commit, called `reset`.
+
+Switch back to your QGIS window. Toggle editing back on, select a large number of features and delete them. Toggle editing off in QGIS, saving the QGIS layer edits when prompted.
+
+![](assets/basic-tutorial-3.png)
+
+Now run `snow status` to see the effect of your edit on the working copy data:
+
+```
+$ snow status
+On branch master
+
+Changes in working copy:
+  (use "snow commit" to commit)
+  (use "snow reset" to discard changes)
+
+    deleted:    4797 features
+```
+
+Rather than save this edit, roll the data back to the previous commit with `snow reset`:
+
+```
+$ snow reset
+Updating ../working-copy.gpkg ...
+```
+
+In QGIS, press `f5` or click the 'refresh' button. The layer will be updated to it's previous state before the features were deleted.
+
+![](assets/basic-tutorial-4.png)
