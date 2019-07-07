@@ -12,3 +12,7 @@ Please include any relevant system information (e.g. operation system) and Snowd
 
   * [Snowdrop Quick Guide](Quick-Guide)
   * [Command Reference](Command-Reference)
+
+## Tutorials
+
+  * [Basic Usage Tutorial](Basic-Usage-Tutorial)
