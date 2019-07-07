@@ -1,8 +1,8 @@
 ## Tutorial Requirements
 
 * QGIS - A Free and Open Source Geographic Information System. [Download](https://qgis.org/en/site/forusers/download.html)
-* Wellington Building Outlines Example Data - [Download ZIP](assets/wellington-building-outlines.gpkg.zip)
-* Snowdrop - see [Snowdrop Quick Guide](Quick-Guide)
+* Wellington Building Outlines Example Data. [Download ZIP](assets/wellington-building-outlines.gpkg.zip)
+* Snowdrop. [Quick Guide](Quick-Guide)
 
 In this tutorial we are working with a data set of Wellington City building outlines, published by Land Information New Zealand. You should be comfortable with basic terminal commands.
 
