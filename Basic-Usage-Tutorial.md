@@ -2,20 +2,20 @@
 
 * QGIS - A Free and Open Source Geographic Information System. [Download](https://qgis.org/en/site/forusers/download.html)
 * Wellington Building Outlines Example Data. [Download ZIP](assets/wellington-building-outlines.gpkg.zip)
-* Snowdrop. [Quick Guide](Quick-Guide)
+* Sno. [Quick Guide](Quick-Guide)
 
 In this tutorial we are working with a data set of Wellington City building outlines, published by Land Information New Zealand. You should be familiar with basic terminal commands and QGIS editing functions.
 
 Create or choose an empty folder for this tutorial and copy the example GeoPackage into your tutorial folder. For example:
 
-```
+```console
 $ ls
 wellington-building-outlines.gpkg
 ```
 
 ## Creating a new Repository & importing data
 
-Snowdrop makes it possible to store spatial and tabular data in a version controlled data repository.
+Sno makes it possible to store spatial and tabular data in a version controlled data repository.
 
 Decide on a path to your new repository. To create the repository and import the table, use the `init` command. When prompted, enter `wellington_building_outlines` as the table to import.
 
@@ -66,7 +66,7 @@ In our example, in the `buildings-project/` folder the working copy is named `bu
 
 Remember that the *repository* is the folder path `buildings-project/`. This is the location where you should run your `sno` commands to manage your repository, checkouts, branches, etc. The working copy is your tracked data - i.e. the data you can view & modify.
 
-Open QGIS and find the tutorial folder in the file browser. Open `buildings-project.gpkg` and add the `wellington-building-outlines` layer. QGIS will display the layer content.
+Open QGIS and find the tutorial folder in the file browser. Open `buildings-project.gpkg` and add the `wellington-building-outlines` layer to your map. QGIS will display the layer content.
 
 ![](assets/basic-tutorial-1.png)
 
