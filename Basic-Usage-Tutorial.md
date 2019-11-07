@@ -13,88 +13,60 @@ $ ls
 wellington-building-outlines.gpkg
 ```
 
-## Creating a new Data Repository
+## Creating a new Repository & importing data
 
 Snowdrop makes it possible to store spatial and tabular data in a version controlled data repository.
 
-Decide on a path to your new repository. This path should end in `.snow/`, for example "wellington-buildings.snow". You also need to know the name of the table in our GeoPackage that we want to import into our new repository. In this example, the name of the table is `wellington_building_outlines`.
+Decide on a path to your new repository. To create the repository and import the table, use the `init` command. When prompted, enter `wellington_building_outlines` as the table to import.
 
-To create the repository and import the table, use the `import-gpkg` command.
-
-```
-$ snow --repo=wellington-buildings.snow import-gpkg wellington-building-outlines.gpkg wellington_building_outlines
-Importing wellington-building-outlines.gpkg ...
+```console
+$ mkdir buildings-project
+$ cd buildings-project
+$ sno init --import=GPKG:../wellington-building-outlines.gpkg
+GeoPackage tables in 'wellington-building-outlines.gpkg':
+wellington_building_outlines  -  NZ Building Outlines
+Please select a table to import: wellington_building_outlines
+Importing GeoPackage: ../wellington-building-outlines.gpkg:wellington_building_outlines to wellington_building_outlines/ ...
 Writing meta bits...
-Found 75409 features in wellington_building_outlines
+Found 75,409 features in wellington_building_outlines
 Query ran in 0.0s
-  501 features... @4.6s
-  1001 features... @9.6s
-  .....snip.....
-  74501 features... @716.0s
-  75001 features... @727.1s
-Added 75409 Features to index in 732.7s
-Overall rate: 103 features/s)
+  501 features... @0.5s
+  1,001 features... @1.1s
+  ...
+  75,001 features... @148.5s
+Added 75,409 Features to index in 149.2s
+Overall rate: 505 features/s)
 Writing tree...
-Tree sha: b6293c3bf1fa9965ad78b7352364a7cdb33ee1d4 (in 294s)
+Tree sha: e0af35b3e5b4d8c5d5921c805c309954c77b77b6 (in 111s)
 Committing...
-Commit: 6f9ffbdae9daaf58cc73e396ae4af405918cfbbb (in 0s)
+Commit: abf19b12bfb298e0c96c26068cf785d511d97173 (in 0s)
 Garbage-collecting...
-Enumerating objects: 346585, done.
-Counting objects: 100% (346585/346585), done.
-Delta compression using up to 4 threads
-Compressing objects: 100% (195698/195698), done.
-Writing objects: 100% (346585/346585), done.
-Building bitmaps: 100% (1/1), done.
-Total 346585 (delta 73282), reused 0 (delta 0)
-Removing duplicate objects: 100% (256/256), done.
-GC completed in 463.8s
+...
+GC completed in 171.1s
+Checkout wellington_building_outlines to /Users/me/code/sno/tutorial/buildings-project/buildings-project.gpkg as GPKG ...
+Commit: abf19b12bfb298e0c96c26068cf785d511d97173
 ```
 
-Once the import is complete, you will have a new repository directory in your tutorial folder:
+Once the import is complete, you will have an initialised repository with your data imported. Check its current status:
 
-```
-$ ls
-wellington-building-outlines.gpkg
-wellington-buildings.snow
-```
-
-The directory `wellington-buildings.snow` is your new Snowdrop repository. Navigate into the repository folder and check its current status:
-
-```
-$ cd wellington-buildings.snow
-$ snow status
+```console
+$ sno status
 On branch master
 
-No working copy.
-  (use "snow checkout" to create a working copy)
+Nothing to commit, working copy clean
 ```
 
-## Checking out a new Working Copy
+## Working Copy
 
-A working copy is a version of your data repository in a form you view and edit. Your working copy is new GeoPackage with additional tracking information.
+A working copy is a version of your data repository in a form you view and edit. Your working copy is a new GeoPackage with additional tracking information.
 
-Decide on a name and location for your working copy GeoPackage. While the working copy can be in any location on your file system, it is a good idea to keep it next to (or even in) the working repository folder. In this tutorial we will checkout the new working copy into our tutorial folder, and we will call it `working-copy.gpkg`.
+Normally your working copy is named the same as your project folder and is located inside your project folder.
 
-You also need to specify the table to check out:
+In our example, in the `buildings-project/` folder the working copy is named `building-projects.gpkg`.
 
-```
-$ snow checkout --working-copy=../working-copy.gpkg --layer=wellington_building_outlines
-Checkout wellington_building_outlines@HEAD to ../working-copy.gpkg as GPKG ...
-Commit: 6f9ffbdae9daaf58cc73e396ae4af405918cfbbb Tree: b6293c3bf1fa9965ad78b7352364a7cdb33ee1d4
-Creating features...
-  1000 features... @0.5s
-  2000 features... @0.9s
-  .....snip.....
-  75000 features... @30.3s
-  75409 features... @30.4s
-Added 75409 Features to GPKG in 30.4s
-Overall rate: 2479 features/s
-Created spatial index in 1.0s
-```
+Remember that the *repository* is the folder path `buildings-project/`. This is the location where you should run your `sno` commands to manage your repository, checkouts, branches, etc. The working copy is your tracked data - i.e. the data you can view & modify.
 
-Remember that the *repository* is the folder path `wellington-buildings.snow/`. This is the location where you should run your `snow` commands to manage your repository, checkouts, branches, etc. The working copy is your tracked data - i.e. the data you can view & modify.
-
-Open QGIS and find the tutorial folder in the file browser. Open `working-copy.gpkg` and add the `wellington-building-outlines` layer. QGIS will display the layer content.
+Open QGIS and find the tutorial folder in the file browser. Open `buildings-project.gpkg` and add the `wellington-building-outlines` layer. QGIS will display the layer content.
 
 ![](assets/basic-tutorial-1.png)
 
@@ -108,45 +80,44 @@ In QGIS, select the `wellington_building_outlines` layer and toggle editing on. 
 
 Once you have edited the feature, save the layer edits and toggle layer editing off.
 
-From your terminal, use `snow status` to see the effect of the edit.
+From your terminal, use `sno status` to see the effect of the edit.
 
-```
-$ snow status
+```console
+$ sno status
 On branch master
 
 Changes in working copy:
-  (use "snow commit" to commit)
-  (use "snow reset" to discard changes)
+  (use "sno commit" to commit)
+  (use "sno reset" to discard changes)
 
-    modified:   1 feature
+  wellington_building_outlines/
+    modified:  1 feature
 ```
 
-Snowdrop reports a single modified feature. We can see the detail of the change with `snow diff`.
+Snowdrop reports a single modified feature. We can see the detail of the change with `sno diff`.
 
-```
-$ snow diff
---- 1bd09115-7217-4aba-958b-422da5325f06
-+++ 1bd09115-7217-4aba-958b-422da5325f06
-                                       fid = 4381
+```console
+$ sno diff
+--- wellington_building_outlines:fid=4381
++++ wellington_building_outlines:fid=4381
 -                                      use = Unknown
 +                                      use = Stadium
 ```
 
 Once you've checked that the change looks correct, you can commit the change to the repository with `commit`. You need to provide a commit message - a human readable description of the change.
 
-```
-$ snow commit -m "Updated stadium usage attribute for the Snowdrop usage tutorial."
-Δ wellington_building_outlines/features/1bd0/1bd09115-7217-4aba-958b-422da5325f06/use
+```console
+$ sno commit -m "Updated stadium usage attribute for the Sno usage tutorial."
 Writing tree...
-Tree sha: 95c267baab7c8c9f443a339a23bfdc9503d6572a
+Tree sha: 5fff954b289a135f863baece99bb2c65d3f5647c
 Committing...
-Commit: b13e49b4728fa329515b325c4884da35c71824e3
+Commit: ca32093c00ffa3b4ecfa5d3635306168634559ed
 ```
 
 Your change has now been saved in the history of your repository. Running `status` will show the new 'clean' state of your working copy:
 
-```
-$ snow status
+```console
+$ sno status
 On branch master
 
 Nothing to commit, working copy clean
@@ -154,30 +125,31 @@ Nothing to commit, working copy clean
 
 ## Resetting Changes
 
-Snowdrop provides a simple method to undo the changes you've made since your last commit, called `reset`.
+Sno provides a simple method to undo the changes you've made since your last commit, called `reset`.
 
 Switch back to your QGIS window. Toggle editing back on, select a large number of features and delete them. Toggle editing off in QGIS, saving the QGIS layer edits when prompted.
 
 ![](assets/basic-tutorial-3.png)
 
-Now run `snow status` to see the effect of your edit on the working copy data:
+Now run `sno status` to see the effect of your edit on the working copy data:
 
-```
-$ snow status
+```console
+$ sno status
 On branch master
 
 Changes in working copy:
-  (use "snow commit" to commit)
-  (use "snow reset" to discard changes)
+  (use "sno commit" to commit)
+  (use "sno reset" to discard changes)
 
-    deleted:    4797 features
+  wellington_building_outlines/
+    deleted:   199 features
 ```
 
 Rather than save this edit, roll the data back to the previous commit with `snow reset`:
 
-```
-$ snow reset
-Updating ../working-copy.gpkg ...
+```console
+$ sno reset
+Updating buildings-project.gpkg ...
 ```
 
 In QGIS, press `f5` or click the 'refresh' button. The layer will be updated to it's previous state before the features were deleted.
