@@ -1,10 +1,18 @@
 # Sno – The Quick Guide
 
-**MacOS**
-```console
-$ brew tap --force-auto-update koordinates/sno git@github.com:koordinates/sno.git
-$ brew install --HEAD sno
-```
+## Installing
+
+**macOS**
+
+Download the .pkg installer from the [release page](https://github.com/koordinates/sno/releases)
+
+Or use Homebrew to install: `brew cask install koordinates/sno/sno`
+
+**Linux**
+
+For Debian/Ubuntu-based distributions, download the .deb package from the release page and install via `dpkg -i sno_*.deb`
+
+For RPM-based distributions, download the .rpm package from the release page and install via `rpm -i sno-*.rpm`
 
 ## Create a new repository & import dataset
 
