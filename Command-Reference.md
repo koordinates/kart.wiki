@@ -19,12 +19,12 @@ sno init --import=GPKG:my-data-store.gpkg:my_table ./my-new-repository/
 
 ### Clone Existing Repositories
 
-**`snow clone <repository> [<directory>]`**
+**`sno clone <repository> [<directory>]`**
 
 Copies a repository into a newly created directory and automatically adds remotes to the source repository.
 
 * `<repository>` The remote repository to clone from.
-* `<directory>` The directory for the new repository. Defaults to the last path component of the cloned repository, suffixed with `.snow`.
+* `<directory>` The directory for the new repository. Defaults to the last path component of the cloned repository.
 
 ## Managing Working Copies
 
@@ -32,7 +32,7 @@ A **working copy** is a snapshot of the data contained in the repository in a sp
 
 ### Create a Working Copy
 
-**`snow checkout --working-copy=<geopackage> --layer=<table> [<refish>]`**
+**`sno checkout --working-copy=<geopackage> --layer=<table> [<refish>]`**
 
 Creates a new GeoPackage with repository tracking data and imports the specified table of data.
 
@@ -42,19 +42,19 @@ Creates a new GeoPackage with repository tracking data and imports the specified
 
 ### Query the State of a Working Copy
 
-**`snow status`**
+**`sno status`**
 
 Displays the current branch state and lists the number of uncommitted additions, modifications and deletions in the current working copy.
 
 #### Example
 
 ```
-$ snow status
+$ sno status
 On branch master
 
 Changes in working copy:
-  (use "snow commit" to commit)
-  (use "snow reset" to discard changes)
+  (use "sno commit" to commit)
+  (use "sno reset" to discard changes)
 
     modified:   4 features
     new:        8 features
@@ -63,7 +63,7 @@ Changes in working copy:
 
 ### Commit Changes to a Working Copy
 
-**`snow commit -m "<message>"`**
+**`sno commit -m "<message>"`**
 
 Commits any changes that have been made to the working copy that have not yet been committed.
 
@@ -71,7 +71,7 @@ Commits any changes that have been made to the working copy that have not yet be
 
 ### Roll Back Changes to a Working Copy
 
-**`snow reset`**
+**`sno reset`**
 
 Resets any changes (additions, deletions, modifications) in the working copy to the state of the last commit.
 
@@ -79,7 +79,7 @@ Resets any changes (additions, deletions, modifications) in the working copy to 
 
 ### Create a Branch
 
-**`snow checkout -b <branch>`**
+**`sno checkout -b <branch>`**
 
 Creates a new branch, and switches the current working copy to the the new branch.
 
@@ -87,7 +87,7 @@ Creates a new branch, and switches the current working copy to the the new branc
 
 ### Delete a Branch
 
-**`snow branch -d <branch>`**
+**`sno branch -d <branch>`**
 
 Deletes the branch.
 
@@ -95,6 +95,6 @@ Deletes the branch.
 
 Merging two branches combines the changes from both branches to produce a new state and history.
 
-**`snow merge <branch>`**
+**`sno merge <branch>`**
 
 * `<branch>` The branch to merge into the current branch.
