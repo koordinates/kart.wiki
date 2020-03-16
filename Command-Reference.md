@@ -4,20 +4,17 @@ A **repository** is a version controlled data store. It exists as a filesystem d
 
 ### Create a Repository from a GeoPackage
 
-**`snow --repo=<repository> import-gpkg <geopackage> <table>`**
-
-**`snow import-gpkg --list-tables <geopackage>`**
+**`sno init --import=GPKG:<geopackage>:<table> <repository>`**
 
 This command creates a new repository and imports a single table from the supplied GeoPackage.
 
-* `--repo=<repository>` Specifies the path for the new repository - a directory suffixed with `.snow`.
-* `--list-tables` If provided instead of `--repo`, prints a list of tables in the GeoPackage.
 * `<geopackage>` Path to the GeoPackage to be imported.
-* `<table>` Name of the table to be imported.
+* `<table>` Name of the table to be imported. If not specified, all of the tables in the GeoPackage are listed, followed by a prompt for selecting the table to import.
+* `<repository>` Path to the directory where the repository will be created. If not specified, defaults to the current directory.
 
 ```
-snow import-gpkg --list-tables my-data-store.gpkg
-snow import-gpkg --repo=./my-new-repository.snow/ my-data-store.gpkg my_table
+sno init --import=GPKG:my-data-store.gpkg
+sno init --import=GPKG:my-data-store.gpkg:my_table ./my-new-repository/
 ```
 
 ### Clone Existing Repositories
