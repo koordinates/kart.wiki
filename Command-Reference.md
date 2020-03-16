@@ -1,6 +1,6 @@
 ## Creating Repositories
 
-A **repository** is a version controlled data store. It exists as a file system directory of the form `<repository-name>.snow/`. It is highly recommended that you do not manually edit the contents of the repository directory.
+A **repository** is a version controlled data store. It exists as a filesystem directory, which contains the versioned data, the current revision, a log of changes, etc. It is highly recommended that you do not manually edit the contents of the repository directory.
 
 ### Create a Repository from a GeoPackage
 
