@@ -1,5 +1,14 @@
 _ℹ️ A reminder that compatibility for Sno 0.x releases (software or repositories) isn't guaranteed, Sno is evolving quickly and things will change. However, we aim to provide the means to upgrade existing repositories between 0.x versions and to 1.0._
 
+## v0.3
+
+Repositories created with v0.2 Sno are compatible with v0.3. Some command argument syntax has changed. See the documentation for more information.
+
+#### macOS
+
+1. Uninstall the old version: `brew uninstall sno; brew untap koordinates/sno`
+1. Install Sno v0.3 — see the [README](../blob/master/README.md).
+
 ## v0.2
 
 Repositories created with older Snowdrop preview versions are not compatible with v0.2.
