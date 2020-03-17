@@ -32,7 +32,7 @@ Specify output format with one of:
 
 (Where `<layer_1>` and `<layer_2>` are the names of two different datasets within the database that both have diffs. There could be any number of these.)
 
-`metachanges` has the following structure:
+The `metaChanges` object has the following structure:
 ```
 TODO
 ```
