@@ -75,6 +75,8 @@ Every GEOJson feature has four attributes - the `"type"` which is always `"Featu
 ```
 "I::1001"     # new feature added with primary key 1001 (I for INSERT)
 "D::1002"     # feature deleted with primary key 1002 (D for DELETE)
-"U-::1003"    # old version of updated feature with primary key 1003 (U for UPDATE)
-"U+::1003"    # new version of updated feature with primary key 1003
+"U-::1003"    # old version of modified feature with primary key 1003 (U for UPDATE)
+"U+::1003"    # new version of modified feature with primary key 1003
 ```
+
+Note that if a feature is created, deleted, or modified, then the feature's entire geometry and all its properties will be output in the featureChanges array - even if the change only affects a small part of its geometry or of its properties.
