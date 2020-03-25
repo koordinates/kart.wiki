@@ -6,7 +6,7 @@ Please report bugs and feature suggestions to the Sno issue tracker here:
 
   * https://github.com/koordinates/sno/issues
 
-Please include any relevant system information (e.g. operation system) and Sno version (`sno --version`), and as much information about the issue as possible. Screenshots, debugging outputs and detailed explanations help us fix issues promptly.
+Please include any relevant system information (e.g. operating system) and Sno version (`sno --version`), and as much information about the issue as possible. Screenshots, debugging outputs and detailed explanations help us fix issues promptly.
 
 ## Documentation
 
