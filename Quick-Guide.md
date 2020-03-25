@@ -2,6 +2,10 @@
 
 ## Installing
 
+**Windows**
+
+Until the next release, Windows support is only available in development builds. Download the "Windows-msi" artifact from a [recent `master` Build](https://github.com/koordinates/sno/actions?query=branch%3Amaster+is%3Asuccess+workflow%3ABuild), unzip, and run the installer.
+
 **macOS**
 
 Download the .pkg installer from the [release page](https://github.com/koordinates/sno/releases)
