@@ -1,6 +1,6 @@
 The latest releases of Sno are available on macOS via [Homebrew](https://brew.sh/). Installing this way means you'll automatically receive Sno updates when new release are made.
 
-### To Install
+### To install Sno
 
 ```console
 brew cask install koordinates/sno/sno
