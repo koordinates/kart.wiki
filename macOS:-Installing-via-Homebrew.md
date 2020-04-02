@@ -1,4 +1,4 @@
-The latest releases of Sno are available on macOS via [Homebrew](https://brew.sh/). Installing this way means you'll automatically receive Sno updates when new release are made.
+The latest releases of Sno are available on macOS via [Homebrew](https://brew.sh/). Installing this way means you'll automatically receive Sno updates when new releases are made.
 
 ### To install Sno
 
