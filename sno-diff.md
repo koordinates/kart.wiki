@@ -40,12 +40,12 @@ TODO
 The `featureChanges` array has the following structure:
 ```
 [
-    [null,              {<new_feature_1>}],    # new feature added         (INSERT)
-    [{<old_feature_2>}, {<new_feature_2>}],    # existing feature modified (UPDATE)
-    [{<old-feature_3>}, null             ]     # existing feature deleted  (DELETE)
+    {"+": {<new_feature_1>}},                           # new feature added         (INSERT)
+    {"-": {<old_feature_2>}, "+": {<new_feature_2>}},   # existing feature modified (UPDATE)
+    {"-": {<old-feature_3>}}                            # existing feature deleted  (DELETE)
 ]
 ```
-Each of the two-element arrays inside the featureChanges array represents a change, where a feature has been added, modified, or deleted. There could be any number of these changes. The changes all have exactly two elements - either two features, or one feature and one null, depending on the type of change.
+Each of the objects inside the featureChanges array represents a change, where a feature has been added, modified, or deleted. There could be any number of these changes.
 
 These features are GEOJson features - see the full spec at [geojson.org](https://geojson.org/). Here is one small example of a GEOJson feature:
 
