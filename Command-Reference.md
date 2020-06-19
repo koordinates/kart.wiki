@@ -150,3 +150,23 @@ sno merge --continue  # Completes the merge once no more conflicts remain
 * `<conflict>` The name of the the conflict to resolve - generally takes the form <layer>:feature:<feature_id>, but more complicated conflicts can have more complicated names. The names of all conflicts are available by running `sno conflicts`
 
 * `--with=<resolution>` The resolution here must be one of `ancestor`, `ours`, `theirs`, or `delete`, which resolve the conflict in the following manner:
+
+  - `ancestor` resolve the conflict by accepting the ancestor version, essentially undoing both changes that conflict
+  - `ours` resolve the conflict by accepting our version, keeping our change but discarding their change
+  - `theirs` resolve the conflict by accepting our version, keeping their change but discarding our change
+  - `delete` resolve the conflict by deleting the item which has conflicting changes
+
+These resolutions are the only resolutions that can be selected by name. Other resolutions are also possible, but must be supplied in a file.
+
+**`sno resolve <conflict> --with-file=<resolution.geojson>`**
+
+* `<resolution.geojson>` This must be a geojson file containing one or more features. The order of the features in the file is unimportant, as is any "id" field on the GEOJson feature object itself - all relevant information is read from the "geometry" and "properties" fields, including primary keys.
+
+```
+$ sno resolve my_layer:feature:15 --with-file=15_merged.geojson
+Resolved 1 conflict. 0 conflicts to go.
+$ sno merge --continue
+Merging branch "my_work" into master
+No conflicts!
+Merge committed as 2a645ba3987625b723f0f4bc406e7da877bd30c2
+```
