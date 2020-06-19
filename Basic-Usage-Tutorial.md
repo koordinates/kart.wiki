@@ -17,34 +17,43 @@ wellington-building-outlines.gpkg
 
 Sno makes it possible to store spatial and tabular data in a version controlled data repository.
 
-Decide on a path to your new repository. To create the repository and import the table, use the `init` command. When prompted, enter `wellington_building_outlines` as the table to import.
+Decide on a path to your new repository. To create the repository and import the table, use the `init` command. Since there is only one table in the GeoPackage, `wellington_building_outlines`, you don't need to specify which table to import. 
 
 ```console
 $ mkdir buildings-project
 $ cd buildings-project
 $ sno init --import=GPKG:../wellington-building-outlines.gpkg
-GeoPackage tables in 'wellington-building-outlines.gpkg':
-wellington_building_outlines  -  NZ Building Outlines
-Please select a table to import: wellington_building_outlines
-Importing GeoPackage: ../wellington-building-outlines.gpkg:wellington_building_outlines to wellington_building_outlines/ ...
-Writing meta bits...
-Found 75,409 features in wellington_building_outlines
-Query ran in 0.0s
-  501 features... @0.5s
-  1,001 features... @1.1s
-  ...
-  75,001 features... @148.5s
-Added 75,409 Features to index in 149.2s
-Overall rate: 505 features/s)
-Writing tree...
-Tree sha: e0af35b3e5b4d8c5d5921c805c309954c77b77b6 (in 111s)
-Committing...
-Commit: abf19b12bfb298e0c96c26068cf785d511d97173 (in 0s)
-Garbage-collecting...
-...
-GC completed in 171.1s
-Checkout wellington_building_outlines to /Users/me/code/sno/tutorial/buildings-project/buildings-project.gpkg as GPKG ...
-Commit: abf19b12bfb298e0c96c26068cf785d511d97173
+Starting git-fast-import...
+Importing 75,408 features from GPKG:../wellington-building-outlines.gpkg:wellington_building_outlines to wellington_building_outlines/ ...
+Added 75,408 Features to index in 2.6s
+Overall rate: 29198 features/s)
+/Users/me/code/sno/venv/libexec/git-core/git-fast-import statistics:
+---------------------------------------------------------------------
+Alloc'd objects:     125000
+Total objects:       120522 (         0 duplicates                  )
+      blobs  :        75431 (         0 duplicates      73930 deltas of      73936 attempts)
+      trees  :        45090 (         0 duplicates          0 deltas of          0 attempts)
+      commits:            1 (         0 duplicates          0 deltas of          0 attempts)
+      tags   :            0 (         0 duplicates          0 deltas of          0 attempts)
+Total branches:           1 (         1 loads     )
+      marks:           1024 (         0 unique    )
+      atoms:          75691
+Memory total:         26402 KiB
+       pools:         18590 KiB
+     objects:          7812 KiB
+---------------------------------------------------------------------
+pack_report: getpagesize()            =       4096
+pack_report: core.packedGitWindowSize = 1073741824
+pack_report: core.packedGitLimit      = 35184372088832
+pack_report: pack_used_ctr            =          2
+pack_report: pack_mmap_calls          =          1
+pack_report: pack_open_windows        =          1 /          1
+pack_report: pack_mapped              =   16667668 /   16667668
+---------------------------------------------------------------------
+
+Closed in 1s
+Checkout to /Users/me/sno-tutorial/buildings-project/buildings-project.gpkg as GPKG ...
+Commit: dd4d5159a020d1c7a661d6fe7a8e099a92cba7e1
 ```
 
 Once the import is complete, you will have an initialised repository with your data imported. Check its current status:
