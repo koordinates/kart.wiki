@@ -2,33 +2,33 @@
 
 A **repository** is a version controlled data store. It exists as a filesystem directory, which contains the versioned data, the current revision, a log of changes, etc. It is highly recommended that you do not manually edit the contents of the repository directory.
 
-### Create a Repository from a GeoPackage
+### Create a Repository from a GeoPackage or Postgres Database
 
-**`sno init --import=GPKG:<geopackage> [<repository>]`**
+**`sno init --import SOURCE [REPOSITORY]`**
 
-This command creates a new repository and imports all tables from the supplied GeoPackage. (For more fine grained control, use `sno init` to create an empty repository, and then use `sno import`.)
+This command creates a new repository and imports all tables from the given database. (For more fine grained control, use `sno init` to create an empty repository, and then use `sno import`.)
 
-* `<geopackage>` Path to the GeoPackage to be imported.
-* `<table>` Name of the table to be imported. If not specified, all of the tables in the GeoPackage are listed, followed by a prompt for selecting the table to import.
-* `<repository>` Path to the directory where the repository will be created. If not specified, defaults to the current directory.
+* `SOURCE`: Path to the [GeoPackage](https://www.geopackage.org/), or [PostgreSQL Connection URI](https://www.postgresql.org/docs/current/libpq-connect.html#id-1.7.3.8.3.6) to be imported.
+* `REPOSITORY` Path to the directory where the repository will be created. If not specified, defaults to the current directory.
 
 ```
 sno init   # init empty repository
-sno init --import=GPKG:my-data-store.gpkg
-sno init --import=GPKG:my-data-store.gpkg ./my-new-repository/
+sno init --import my-data-store.gpkg
+sno init --import my-data-store.gpkg ./my-new-repository/
+sno init --import postgresql://username:password@hostname/databasename
 ```
 
 ### Import into Existing Repository
 
-**`sno import=GPKG:<geopackage> [<table>] [<table>]`**
+**`sno import SOURCE [<table>] [<table>]`**
 
-This command imports one or more tables into the sno repository in the working directory. If no tables are provided at the command line, the command will prompt the user to select one from the GeoPackage. If tables should be imported with a different name, this is done by providing a table specification like so: `<table_to_import>:<new_name_for_table>`
+This command imports one or more tables into the sno repository in the working directory. If no tables are provided at the command line, the command will prompt the user to select one from the source database. If tables should be imported with a different name, this is done by providing a table specification like so: `<table_to_import>:<new_name_for_table>`
 
 ```
-sno import GPKG:my-data-store.gpkg
-sno import GPKG:my-data-store.gpkg 2019_08_06_median_waterlevel
-sno import GPKG:my-data-store.gpkg 2019_08_06_median_waterlevel:waterlevel
-sno import GPKG:my-data-store.gpkg table_1 table_2 table_3
+sno import my-data-store.gpkg
+sno import my-data-store.gpkg 2019_08_06_median_waterlevel
+sno import my-data-store.gpkg 2019_08_06_median_waterlevel:waterlevel
+sno import my-data-store.gpkg table_1 table_2 table_3
 ```
 
 ### Clone Existing Repositories
