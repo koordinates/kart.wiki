@@ -4,9 +4,9 @@ A **repository** is a version controlled data store. It exists as a filesystem d
 
 ### Create a Repository from a GeoPackage
 
-**`sno init --import=GPKG:<geopackage>:<table> <repository>`**
+**`sno init --import=GPKG:<geopackage> <repository>`**
 
-This command creates a new repository and imports a single table from the supplied GeoPackage.
+This command creates a new repository and imports all tables from the supplied GeoPackage. (For more fine grained control, use `sno init` to create an empty repository, and then use `sno import`.)
 
 * `<geopackage>` Path to the GeoPackage to be imported.
 * `<table>` Name of the table to be imported. If not specified, all of the tables in the GeoPackage are listed, followed by a prompt for selecting the table to import.
