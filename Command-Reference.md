@@ -138,7 +138,7 @@ When a merge cannot be applied cleanly, the repository is moved into a merging s
 ```
 sno status            # Shows whether the repository is in merging state
 sno merge --abort     # Abandons the merge, returns to the previous state
-sno conflicts         # Shows the conflicts that must be resolved to complete the merge
+sno conflicts         # Shows conflicts that must be resolved to complete the merge
 sno resolve ...       # Resolves one conflict
 sno merge --continue  # Completes the merge once no more conflicts remain
 ```
