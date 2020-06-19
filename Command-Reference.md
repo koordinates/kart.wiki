@@ -70,6 +70,7 @@ Changes in working copy:
   (use "sno commit" to commit)
   (use "sno reset" to discard changes)
 
+  my_layer/
     modified:   4 features
     new:        8 features
     deleted:    11 features
@@ -112,3 +113,40 @@ Merging two branches combines the changes from both branches to produce a new st
 **`sno merge <branch>`**
 
 * `<branch>` The branch to merge into the current branch.
+
+## Resolving conflicts
+
+Sometimes a merge cannot be performed automatically because changes in one branch conflict with changes in the other branch. These conflicts must instead be manually resolved. Tools to make this process easier are still in development.
+
+```
+$ sno merge my_work
+Merging branch "my_work" into master
+Conflicts found:
+
+my_layer:
+    my_layer:feature: 3 conflicts
+
+Repository is now in "merging" state.
+View conflicts with `sno conflicts` and resolve them with `sno resolve`.
+Once no conflicts remain, complete this merge with `sno merge --continue`.
+Or use `sno merge --abort` to return to the previous state.
+```
+
+When a merge cannot be applied cleanly, the repository is moved into a merging state. The merge must be completed by resolving all conflicts before any other work can be done in the repository - if now is not a good time to work on this, then the merge can be abandoned for the time being with `sno merge --abort`.
+
+### Useful commands during merging state:
+```
+sno status            # Shows whether the repository is in merging state
+sno merge --abort     # Abandons the merge, returns to the previous state
+sno conflicts         # Shows all the conflicts that must be resolved to complete the merge
+sno resolve ...       # Resolves one conflict
+sno merge --continue  # Completes the merge once no more conflicts remain
+```
+
+### Resolving a conflict
+
+**`sno resolve <conflict> --with=<resolution>`**
+
+* `<conflict>` The name of the the conflict to resolve - generally takes the form <layer>:feature:<feature_id>, but more complicated conflicts can have more complicated names. The names of all conflicts are available by running `sno conflicts`
+
+* `--with=<resolution>` The resolution here must be one of `ancestor`, `ours`, `theirs`, or `delete`, which resolve the conflict in the following manner:
