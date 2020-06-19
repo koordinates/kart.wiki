@@ -148,7 +148,7 @@ sno merge --continue  # Completes the merge once no more conflicts remain
 
 **`sno resolve <conflict> --with=<resolution>`**
 
-* `<conflict>` The name of the the conflict to resolve - generally takes the form <layer>:feature:<feature_id>, but more complicated conflicts can have more complicated names. The names of all conflicts are available by running `sno conflicts`
+* `<conflict>` The name of the the conflict to resolve - generally takes the form `<layer>:feature:<feature_id>`, but more complicated conflicts can have more complicated names. The names of all conflicts are available by running `sno conflicts`
 
 * `--with=<resolution>` The resolution here must be one of `ancestor`, `ours`, `theirs`, or `delete`, which resolve the conflict in the following manner:
 
