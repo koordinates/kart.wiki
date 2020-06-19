@@ -29,6 +29,7 @@ sno import my-data-store.gpkg
 sno import my-data-store.gpkg 2019_08_06_median_waterlevel
 sno import my-data-store.gpkg 2019_08_06_median_waterlevel:waterlevel
 sno import my-data-store.gpkg table_1 table_2 table_3
+sno import postgresql://username:password@hostname/databasename table_1 table_2 table_3
 ```
 
 ### Clone Existing Repositories
