@@ -138,7 +138,7 @@ When a merge cannot be applied cleanly, the repository is moved into a merging s
 ```
 sno status            # Shows whether the repository is in merging state
 sno merge --abort     # Abandons the merge, returns to the previous state
-sno conflicts         # Shows all the conflicts that must be resolved to complete the merge
+sno conflicts         # Shows the conflicts that must be resolved to complete the merge
 sno resolve ...       # Resolves one conflict
 sno merge --continue  # Completes the merge once no more conflicts remain
 ```
@@ -165,6 +165,7 @@ These resolutions are the only resolutions that can be selected by name. Other r
 ```
 $ sno resolve my_layer:feature:15 --with-file=15_merged.geojson
 Resolved 1 conflict. 0 conflicts to go.
+
 $ sno merge --continue
 Merging branch "my_work" into master
 No conflicts!
