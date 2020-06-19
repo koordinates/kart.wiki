@@ -117,10 +117,10 @@ Once you've checked that the change looks correct, you can commit the change to 
 
 ```console
 $ sno commit -m "Updated stadium usage attribute for the Sno usage tutorial."
-Writing tree...
-Tree sha: 5fff954b289a135f863baece99bb2c65d3f5647c
-Committing...
-Commit: ca32093c00ffa3b4ecfa5d3635306168634559ed
+[master 094b328] Updated stadium usage attribute for the Sno usage tutorial.
+  wellington_building_outlines/
+    modified:  1 feature
+  Date: Fri Jun 19 12:11:40 2020 +1200
 ```
 
 Your change has now been saved in the history of your repository. Running `status` will show the new 'clean' state of your working copy:
