@@ -22,7 +22,7 @@ sno init --import=GPKG:my-data-store.gpkg ./my-new-repository/
 
 **`sno import=GPKG:<geopackage> [<table>] [<table>]`**
 
-This command imports one or more tables into the sno repository in the working directory. If no tables are provided at the command line, the command will prompt the user to select one from the GeoPackage. If tables need to be imported with a new name, this is done by providing a table specification like so: <table>:<new_table_name>
+This command imports one or more tables into the sno repository in the working directory. If no tables are provided at the command line, the command will prompt the user to select one from the GeoPackage. If tables need to be imported with a new name, this is done by providing a table specification like so: `<table>:<new_table_name>`
 
 ```
 sno import GPKG:my-data-store.gpkg
