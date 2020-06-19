@@ -4,7 +4,7 @@ A **repository** is a version controlled data store. It exists as a filesystem d
 
 ### Create a Repository from a GeoPackage
 
-**`sno init --import=GPKG:<geopackage> <repository>`**
+**`sno init --import=GPKG:<geopackage> [<repository>]`**
 
 This command creates a new repository and imports all tables from the supplied GeoPackage. (For more fine grained control, use `sno init` to create an empty repository, and then use `sno import`.)
 
@@ -13,8 +13,22 @@ This command creates a new repository and imports all tables from the supplied G
 * `<repository>` Path to the directory where the repository will be created. If not specified, defaults to the current directory.
 
 ```
+sno init   # init empty repository
 sno init --import=GPKG:my-data-store.gpkg
-sno init --import=GPKG:my-data-store.gpkg:my_table ./my-new-repository/
+sno init --import=GPKG:my-data-store.gpkg ./my-new-repository/
+```
+
+### Import into Existing Repository
+
+**`sno import=GPKG:<geopackage> [<table>] [<table>]`**
+
+This command imports one or more tables into the sno repository in the working directory. If no tables are provided at the command line, the command will prompt the user to select one from the GeoPackage. If tables need to be imported with a new name, this is done by providing a table specification like so: <table>:<new_table_name>
+
+```
+sno import GPKG:my-data-store.gpkg
+sno import GPKG:my-data-store.gpkg 2019_08_06_median_waterlevel
+sno import GPKG:my-data-store.gpkg 2019_08_06_median_waterlevel:waterlevel
+sno import GPKG:my-data-store.gpkg table_1 table_2 table_3
 ```
 
 ### Clone Existing Repositories
