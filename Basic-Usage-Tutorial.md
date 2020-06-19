@@ -103,7 +103,7 @@ Changes in working copy:
     modified:  1 feature
 ```
 
-Snowdrop reports a single modified feature. We can see the detail of the change with `sno diff`.
+sno reports a single modified feature. We can see the detail of the change with `sno diff`.
 
 ```console
 $ sno diff
@@ -154,7 +154,7 @@ Changes in working copy:
     deleted:   199 features
 ```
 
-Rather than save this edit, roll the data back to the previous commit with `snow reset`:
+Rather than save this edit, roll the data back to the previous commit with `sno reset`:
 
 ```console
 $ sno reset
