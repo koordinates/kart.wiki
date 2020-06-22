@@ -1,5 +1,9 @@
 _ℹ️ A reminder that compatibility for Sno 0.x releases (software or repositories) isn't guaranteed, Sno is evolving quickly and things will change. However, we aim to provide the means to upgrade existing repositories between 0.x versions and to 1.0._
 
+## v0.4
+
+Repositories created with Sno 0.2 or higher are compatible with v0.4. Some command argument syntax has changed (especially `init` and `import` commands.) See the [Changelog](https://github.com/koordinates/sno/blob/master/CHANGELOG.md) for more information.
+
 ## v0.3
 
 Repositories created with v0.2 Sno are compatible with v0.3. Some command argument syntax has changed. See the documentation for more information.
