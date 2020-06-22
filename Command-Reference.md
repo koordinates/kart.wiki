@@ -4,12 +4,12 @@ A **repository** is a version controlled data store. It exists as a filesystem d
 
 ### Create a Repository from a GeoPackage or Postgres Database
 
-**`sno init --import SOURCE [REPOSITORY]`**
+**`sno init --import <source> [<repository>]`**
 
 This command creates a new repository and imports all tables from the given database. (For more fine grained control, use `sno init` to create an empty repository, and then use `sno import`.)
 
-* `SOURCE`: Path to the [GeoPackage](https://www.geopackage.org/), or [PostgreSQL Connection URI](https://www.postgresql.org/docs/current/libpq-connect.html#id-1.7.3.8.3.6) to be imported.
-* `REPOSITORY` Path to the directory where the repository will be created. If not specified, defaults to the current directory.
+* `<source>`: Path to the [GeoPackage](https://www.geopackage.org/), or [PostgreSQL Connection URI](https://www.postgresql.org/docs/current/libpq-connect.html#id-1.7.3.8.3.6) to be imported.
+* `<repository>` Path to the directory where the repository will be created. If not specified, defaults to the current directory.
 
 ```
 sno init   # init empty repository
@@ -20,7 +20,7 @@ sno init --import postgresql://username:password@hostname/databasename
 
 ### Import into Existing Repository
 
-**`sno import SOURCE [<table>] [<table>]`**
+**`sno import <source> [<table>] [<table>]`**
 
 This command imports one or more tables into the sno repository in the working directory. If no tables are provided at the command line, the command will prompt the user to select one from the source database. If tables should be imported with a different name, this is done by providing a table specification like so: `<table_to_import>:<new_name_for_table>`
 
@@ -79,11 +79,13 @@ Changes in working copy:
 
 ### Commit Changes to a Working Copy
 
-**`sno commit -m "<message>"`**
+**`sno commit -m "<message>" [<change>] [<change>]`**
 
 Commits any changes that have been made to the working copy that have not yet been committed.
 
 * `-m <message>` `--message <message>` The text message to associate with this commit.
+
+* `<change>` A particular dataset that has changed, eg `my_layer` or a particular feature that has changed in the form `<dataset>:<primary_key>` eg `my_layer:4`. Only these changes will be committed. If no particular changes are supplied, all changes will be committed.
 
 ### Roll Back Changes to a Working Copy
 
