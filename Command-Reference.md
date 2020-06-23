@@ -79,7 +79,7 @@ Changes in working copy:
 
 ### Commit Changes to a Working Copy
 
-**`sno commit -m "<message>" [<change>] [<change>]`**
+**`sno commit [-m "<message>"] [<change>] [<change>]`**
 
 Commits any changes that have been made to the working copy that have not yet been committed.
 
