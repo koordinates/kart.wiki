@@ -84,10 +84,10 @@ Changes in working copy:
 Shows the diff between two commits, or between one commit and the working copy.
 
 * `<commit_spec>`: 
-* - If not supplied, this defaults to `HEAD`, so that this command shows the diff between `HEAD` and the working copy.
-* - If supplied with a single commit, ie `<commit-A>` then this command shows the diff between `commit-A` and the working copy.
-* - If supplied with the form `<commit-A>...<commit-B>` then this command shows the diff between `commit-A` and `commit-B`.
-* - If supplied with the form `<commit-A>..<commit-B>` then this command shows the diff between `the common ancestor of commit-A and commit-B`, and `commit-B`.
+  - If not supplied, this defaults to `HEAD`, so that this command shows the diff between `HEAD` and the working copy.
+  - If supplied with a single commit, ie `<commit-A>` then this command shows the diff between `commit-A` and the working copy.
+  - If supplied with the form `<commit-A>...<commit-B>` then this command shows the diff between `commit-A` and `commit-B`.
+  - If supplied with the form `<commit-A>..<commit-B>` then this command shows the diff between `the common ancestor of commit-A and commit-B`, and `commit-B`.
 
 * `<dataset>` or `<dataset>:<pk>` Only show changes in this dataset, or to this feature. This argument can be supplied multiple times to view multiple changes at once - if it is not supplied, all changes in the repository are shown.
 
