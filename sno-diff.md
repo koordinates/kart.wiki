@@ -2,8 +2,8 @@ Show changes between commits, commit and working tree, etc
 
 ```
 sno diff [options]
-sno diff [options] <commit> [<dataset>[:pk]...]
-sno diff [options] <commit>..<commit> [<dataset>[:pk]...]
+sno diff [options] <commit> [<dataset>[:<pk>]]...
+sno diff [options] <commit>..<commit> [<dataset>[:<pk>]]...
 ```
 
 ## Flags
