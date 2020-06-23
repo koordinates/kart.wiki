@@ -131,7 +131,7 @@ Merging two branches combines the changes from both branches to produce a new st
 
 * `<branch>` The branch to merge into the current branch.
 
-## Resolving conflicts
+## Resolving Conflicts
 
 Sometimes a merge cannot be performed automatically because changes in one branch conflict with changes in the other branch. These conflicts must instead be manually resolved. Tools to make this process easier are still in development.
 
