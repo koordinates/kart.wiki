@@ -79,7 +79,7 @@ Changes in working copy:
 
 ### Viewing Changes
 
-**`sno diff [<commit_spec>] [<dataset>[:<pk>]]...***
+**`sno diff [<commit_spec>] [<dataset>[:<pk>]]...`***
 
 Shows the diff between two commits, or between one commit and the working copy.
 
