@@ -160,7 +160,13 @@ sno resolve ...       # Resolves one conflict
 sno merge --continue  # Completes the merge once no more conflicts remain
 ```
 
-### Resolving a conflict
+### Viewing Conflicts
+
+**`sno conflicts [<dataset>[:<pk>]]...`**
+
+* `<dataset>` or `<dataset>:<pk>` Only view conflicts involving this dataset, or only view conflicts involving this feature. This argument can be supplied multiple times to view multiple conflicts at once - if it is not supplied, all conflicts in the repository are shown.
+
+### Resolving a Conflict
 
 **`sno resolve <conflict> --with=<resolution>`**
 
