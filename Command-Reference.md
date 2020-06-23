@@ -77,15 +77,29 @@ Changes in working copy:
     deleted:    11 features
 ```
 
+### Viewing Changes
+
+**`sno diff [<commit_spec>] [<dataset>[:<pk>]]...***
+
+Shows the diff between two commits, or between one commit and the working copy.
+
+* `<commit_spec>`: 
+* - If not supplied, this defaults to `HEAD`, so that this command shows the diff between `HEAD` and the working copy.
+* - If supplied with a single commit, ie `<commit-A>` then this command shows the diff between `commit-A` and the working copy.
+* - If supplied with the form `<commit-A>...<commit-B>` then this command shows the diff between `commit-A` and `commit-B`.
+* - If supplied with the form `<commit-A>..<commit-B>` then this command shows the diff between `the common ancestor of commit-A and commit-B`, and `commit-B`.
+
+* `<dataset>` or `<dataset>:<pk>` Only show changes in this dataset, or to this feature. This argument can be supplied multiple times to view multiple changes at once - if it is not supplied, all changes in the repository are shown.
+
 ### Commit Changes to a Working Copy
 
-**`sno commit [-m "<message>"] [<change>] [<change>]`**
+**`sno commit [-m "<message>"] [<dataset>[:<pk>]]...`**
 
 Commits any changes that have been made to the working copy that have not yet been committed.
 
 * `-m <message>` `--message <message>` The text message to associate with this commit.
 
-* `<change>` A particular dataset that has changed, eg `my_layer` or a particular feature that has changed in the form `<dataset>:<primary_key>` eg `my_layer:4`. Only these changes will be committed. If no particular changes are supplied, all changes will be committed.
+* `<dataset>` or `<dataset>:<pk>` Only commit changes from this dataset, or only commit changes of this feature. This argument can be supplied multiple times to commit multiple changes at once - if it is not supplied, all changes in the repository are committed.
 
 ### Roll Back Changes to a Working Copy
 
