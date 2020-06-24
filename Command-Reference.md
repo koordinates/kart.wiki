@@ -176,7 +176,7 @@ sno merge --continue  # Completes the merge once no more conflicts remain
 
   - `ancestor` resolve the conflict by accepting the ancestor version, essentially undoing both changes that conflict
   - `ours` resolve the conflict by accepting our version, keeping our change but discarding their change
-  - `theirs` resolve the conflict by accepting our version, keeping their change but discarding our change
+  - `theirs` resolve the conflict by accepting their version, keeping their change but discarding our change
   - `delete` resolve the conflict by deleting the item which has conflicting changes
 
 These resolutions are the only resolutions that can be selected by name. Other resolutions are also possible, but must be supplied in a file.
