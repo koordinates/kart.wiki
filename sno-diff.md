@@ -18,12 +18,12 @@ sno diff [options] <commit>...<commit> [<dataset>[:<pk>]]...
 {
     "sno.diff/v1": {
         "<layer_1>": {
-            "metaChanges": {...},
-            "featureChanges": [...]
+            "meta": {...},
+            "feature": [...]
         },
         "<layer_2>": {
-            "metaChanges": {...},
-            "featureChanges": [...]
+            "meta": {...},
+            "feature": [...]
         }
     }
 }
@@ -31,9 +31,9 @@ sno diff [options] <commit>...<commit> [<dataset>[:<pk>]]...
 
 (Where `<layer_1>` and `<layer_2>` are the names of two different datasets within the database that both have diffs. There could be any number of these.)
 
-The `metaChanges` object is still being developed.
+The `meta` object is still being developed.
 
-The `featureChanges` array has the following structure:
+The `feature` array has the following structure:
 ```
 [
     {"+": {<new_feature_1>}},                           # new feature added         (INSERT)
