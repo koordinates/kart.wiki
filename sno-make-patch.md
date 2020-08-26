@@ -6,7 +6,7 @@ sno create-patch <commit>
 
 A patch is always JSON, and is very similar to `sno diff` output when sno diff has `--output-format=json` specified.
 
-=== Patch format
+### Patch format
 ```
 {
     "sno.diff/v1": {
