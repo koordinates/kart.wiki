@@ -31,8 +31,28 @@ sno diff [options] <commit>...<commit> [<dataset>[:<pk>]]...
 
 (Where `<layer_1>` and `<layer_2>` are the names of two different datasets within the database that both have diffs. There could be any number of these.)
 
-The `meta` object is still being developed.
+### Meta items
+The `meta` object shows which metadata for a particular dataset has changed. The metadata for a dataset is represented as a few different objects called "meta items", and the meta diff shows how those meta items have changed. For instance, if the title of the "suburbs" layer was renamed from "Suburb boundaries" to "Suburb boundaries - source: Fire Dept", that would have the following meta diff:
 
+```
+{
+    "sno.diff/v1": {
+        "suburbs": {
+            "meta": {
+                "title": {
+                    "-": "Suburb boundaries",
+                    "+": "Suburb boundaries - source: Fire Dept"
+                }
+            }
+            "feature": [...]
+        }
+    }
+}
+```
+
+For more about meta items, see the [meta items](https://github.com/koordinates/sno/wiki/meta-items) page.
+
+### Features
 The `feature` array has the following structure:
 ```
 [
@@ -43,6 +63,7 @@ The `feature` array has the following structure:
 ```
 Each of the objects inside the featureChanges array represents a change, where a feature has been added, modified, or deleted. There could be any number of these changes.
 
+### Features
 The features are simply JSON objects with a key and value for each field. For example:
 ```
 {
