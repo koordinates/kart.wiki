@@ -25,7 +25,7 @@ Start with a GeoPackage dataset (`my.gpkg`).
 ```console
 $ mkdir myproject
 $ cd myproject
-$ sno init --import GPKG:my.gpkg
+$ sno init --import /path/to/my.gpkg
 ```
 
 Use this repository as the directory to run all the other commands in. This will also create a working copy as `myproject/myproject.gpkg` to use for editing.
