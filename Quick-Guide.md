@@ -20,7 +20,7 @@ For RPM-based distributions, download the .rpm package from the release page and
 
 ## Create a new repository & import dataset
 
-Start with a GeoPackage dataset (`my.gpkg`).
+Start with a GeoPackage dataset (`my.gpkg`), and create an empty folder for your new sno project:
 
 ```console
 $ mkdir myproject
