@@ -1,5 +1,14 @@
 _ℹ️ A reminder that compatibility for Sno 0.x releases (software or repositories) isn't guaranteed, Sno is evolving quickly and things will change. However, we aim to provide the means to upgrade existing repositories between 0.x versions and to 1.0._
 
+
+## v0.5
+
+Repositories created with Sno 0.2 or higher can be used with 0.5, however _some_ new functionality requires that you upgrade your repositories to the new format (['Datasets V2'](https://github.com/koordinates/sno/blob/master/docs/DATASETS_v2.md)). A future release of Sno will drop support for v1 repositories.
+
+To upgrade your repositories to the new format, run `sno upgrade /path/to/old-repo /path/to/new-repo`. 
+
+Your data, changes, and branch/tag/commit histories will be preserved, along with commit dates/times/authors. **Commit hashes will change.**
+
 ## v0.4
 
 Repositories created with Sno 0.2 or higher are compatible with v0.4. Some command argument syntax has changed (especially `init` and `import` commands.) See the [Changelog](https://github.com/koordinates/sno/blob/master/CHANGELOG.md) for more information.
