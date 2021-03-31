@@ -41,7 +41,7 @@ Editing with QGIS/ArcGIS/GDAL/etc:
 - Will track all changes made to layers and tables in the repository.
 - Additions/edits/deletes of features are supported
 - Editing of a feature's primary key value is supported
-- Schema changes should be detected, but aren't supported yet (will error).
+- Creating new fields or deleting existing fields is supported
 - In QGIS, use F5 to refresh your map after changing the underlying working-copy data using `sno`.
 
 ## Commit
@@ -92,4 +92,4 @@ Find the commit id (or tag or branch) you want to reference from `sno log` , the
 
 ## Replace working copy changes
 
-You can replace edits to your working copy using the command `sno reset`. This replaces the changes in your working copy with the last content in *HEAD*.
+You can replace edits to your working copy using the command `sno reset HEAD`. This replaces the changes in your working copy with the last content in *HEAD*.
