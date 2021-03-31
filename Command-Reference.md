@@ -43,17 +43,23 @@ Copies a repository into a newly created directory and automatically adds remote
 
 ## Managing Working Copies
 
-A **working copy** is a snapshot of the data contained in the repository in a specially structured GeoPackage. The working copy of the data is the data you can view & edit in your GIS tool of choice.
+A **working copy** is a snapshot of the data contained in the repository. The working copy of the data is the data you can view & edit in your GIS tool of choice. By default, Sno creates a GeoPackage working copy in your Sno repository as soon as there is some data in your repository.
 
-### Create a Working Copy
+Sno supports different types of working copy, but a Sno repository can only have one type of working copy at a time. The supported types are currently:
+* [GeoPackage](https://www.geopackage.org/)
+* [PostGIS](https://postgis.net/)
 
-**`sno checkout --working-copy=<geopackage> --layer=<table> [<refish>]`**
+### Creating different types of Working Copy
 
-Creates a new GeoPackage with repository tracking data and imports the specified table of data.
+You can choose the type of working copy you want during an init or clone operation, eg:
 
-* `--working-copy=<geopackage>` The path to a new GeoPackage working copy that will be created by `checkout`.
-* `--layer=<table>` The name of the table to be checked out into the working copy.
-* `refish` By default the latest `master` branch of the data is checked out. `refish` can refer to alternative branches, tags or specific commits to be checked out instead.
+* `sno init --workingcopy=PATH.gpkg`
+* `sno init --workingcopy=postgresql://HOST/DBNAME/DBSCHEMA`
+
+Or you can change working copy type in an existing repository using `sno create-workingcopy`:
+
+* `sno create-workingcopy PATH.gpkg`
+* `sno create-workingcopy postgresql://HOST/DBNAME/DBSCHEMA`
 
 ### Query the State of a Working Copy
 
@@ -103,9 +109,9 @@ Commits any changes that have been made to the working copy that have not yet be
 
 ### Roll Back Changes to a Working Copy
 
-**`sno reset`**
+**`sno reset HEAD`**
 
-Resets any changes (additions, deletions, modifications) in the working copy to the state of the last commit.
+Resets any changes (additions, deletions, modifications) in the working copy to the state of the last commit (HEAD).
 
 ## Branching and Merging
 
