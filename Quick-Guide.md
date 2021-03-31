@@ -4,7 +4,7 @@
 
 **Windows**
 
-Until the next release, Windows support is only available in development builds. Download the "Windows-msi" artifact from a [recent `master` Build](https://github.com/koordinates/sno/actions?query=branch%3Amaster+is%3Asuccess+workflow%3ABuild), unzip, and run the installer.
+Download the .msi installer from the [release page](https://github.com/koordinates/sno/releases)
 
 **macOS**
 
@@ -14,9 +14,9 @@ Or use Homebrew to install: `brew cask install koordinates/sno/sno`
 
 **Linux**
 
-For Debian/Ubuntu-based distributions, download the .deb package from the release page and install via `dpkg -i sno_*.deb`
+For Debian/Ubuntu-based distributions, download the .deb package from the [release page](https://github.com/koordinates/sno/releases) and install via `dpkg -i sno_*.deb`
 
-For RPM-based distributions, download the .rpm package from the release page and install via `rpm -i sno-*.rpm`
+For RPM-based distributions, download the .rpm package from the [release page](https://github.com/koordinates/sno/releases) and install via `rpm -i sno-*.rpm`
 
 ## Create a new repository & import dataset
 
