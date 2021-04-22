@@ -1,5 +1,8 @@
 _ℹ️ A reminder that compatibility for Sno 0.x releases (software or repositories) isn't guaranteed, Sno is evolving quickly and things will change. However, we aim to provide the means to upgrade existing repositories between 0.x versions and to 1.0._
 
+## v0.8
+
+As of Sno 0.8, ['Datasets V1'](https://github.com/koordinates/sno/blob/master/docs/DATASETS_v2.md) is no longer supported. Any repositories you have that are still using this format can still be upgraded as described in the v0.5 release, using `sno upgrade /path/to/old-repo /path/to/new-repo`.
 
 ## v0.5
 
