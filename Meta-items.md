@@ -49,4 +49,4 @@ The possibility meta items are named:
 - `crs/<some-identifier>.wkt`
 - `metadata/dataset.json`
 
-This is subject to change in future versions of sno as we support other types of metadata.
+This is subject to change in future versions of Kart as we support other types of metadata.

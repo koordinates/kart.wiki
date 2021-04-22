@@ -2,7 +2,7 @@
 
 * QGIS - A Free and Open Source Geographic Information System. [Download](https://qgis.org/en/site/forusers/download.html)
 * Wellington Building Outlines Example Data. [Download ZIP](assets/wellington-building-outlines.gpkg.zip)
-* Sno. [Quick Guide](Quick-Guide)
+* Kart. [Quick Guide](Quick-Guide)
 
 In this tutorial we are working with a data set of Wellington City building outlines, published by Land Information New Zealand. You should be familiar with basic terminal commands and QGIS editing functions.
 
@@ -15,19 +15,19 @@ wellington-building-outlines.gpkg
 
 ## Creating a new Repository & importing data
 
-Sno makes it possible to store spatial and tabular data in a version controlled data repository.
+Kart makes it possible to store spatial and tabular data in a version controlled data repository.
 
 Decide on a path to your new repository. To create the repository and import the table, use the `init` command. Since there is only one table in the GeoPackage, `wellington_building_outlines`, you don't need to specify which table to import. 
 
 ```console
 $ mkdir buildings-project
 $ cd buildings-project
-$ sno init --import=GPKG:../wellington-building-outlines.gpkg
+$ kart init --import=GPKG:../wellington-building-outlines.gpkg
 Starting git-fast-import...
 Importing 75,408 features from GPKG:../wellington-building-outlines.gpkg:wellington_building_outlines to wellington_building_outlines/ ...
 Added 75,408 Features to index in 2.6s
 Overall rate: 29198 features/s)
-/Users/me/code/sno/venv/libexec/git-core/git-fast-import statistics:
+/Users/me/code/kart/venv/libexec/git-core/git-fast-import statistics:
 ---------------------------------------------------------------------
 Alloc'd objects:     125000
 Total objects:       120522 (         0 duplicates                  )
@@ -52,14 +52,14 @@ pack_report: pack_mapped              =   16667668 /   16667668
 ---------------------------------------------------------------------
 
 Closed in 1s
-Checkout to /Users/me/sno-tutorial/buildings-project/buildings-project.gpkg as GPKG ...
+Checkout to /Users/me/kart-tutorial/buildings-project/buildings-project.gpkg as GPKG ...
 Commit: dd4d5159a020d1c7a661d6fe7a8e099a92cba7e1
 ```
 
 Once the import is complete, you will have an initialised repository with your data imported. Check its current status:
 
 ```console
-$ sno status
+$ kart status
 On branch master
 
 Nothing to commit, working copy clean
@@ -73,7 +73,7 @@ Normally your working copy is named the same as your project folder and is locat
 
 In our example, in the `buildings-project/` folder the working copy is named `building-projects.gpkg`.
 
-Remember that the *repository* is the folder path `buildings-project/`. This is the location where you should run your `sno` commands to manage your repository, checkouts, branches, etc. The working copy is your tracked data - i.e. the data you can view & modify.
+Remember that the *repository* is the folder path `buildings-project/`. This is the location where you should run your `kart` commands to manage your repository, checkouts, branches, etc. The working copy is your tracked data - i.e. the data you can view & modify.
 
 Open QGIS and find the tutorial folder in the file browser. Open `buildings-project.gpkg` and add the `wellington-building-outlines` layer to your map. QGIS will display the layer content.
 
@@ -89,24 +89,24 @@ In QGIS, select the `wellington_building_outlines` layer and toggle editing on. 
 
 Once you have edited the feature, save the layer edits and toggle layer editing off.
 
-From your terminal, use `sno status` to see the effect of the edit.
+From your terminal, use `kart status` to see the effect of the edit.
 
 ```console
-$ sno status
+$ kart status
 On branch master
 
 Changes in working copy:
-  (use "sno commit" to commit)
-  (use "sno reset" to discard changes)
+  (use "kart commit" to commit)
+  (use "kart reset" to discard changes)
 
   wellington_building_outlines/
     modified:  1 feature
 ```
 
-sno reports a single modified feature. We can see the detail of the change with `sno diff`.
+kart reports a single modified feature. We can see the detail of the change with `kart diff`.
 
 ```console
-$ sno diff
+$ kart diff
 --- wellington_building_outlines:fid=4381
 +++ wellington_building_outlines:fid=4381
 -                                      use = Unknown
@@ -116,8 +116,8 @@ $ sno diff
 Once you've checked that the change looks correct, you can commit the change to the repository with `commit`. You need to provide a commit message - a human readable description of the change.
 
 ```console
-$ sno commit -m "Updated stadium usage attribute for the Sno usage tutorial."
-[master 094b328] Updated stadium usage attribute for the Sno usage tutorial.
+$ kart commit -m "Updated stadium usage attribute for the Kart usage tutorial."
+[master 094b328] Updated stadium usage attribute for the Kart usage tutorial.
   wellington_building_outlines/
     modified:  1 feature
   Date: Fri Jun 19 12:11:40 2020 +1200
@@ -126,7 +126,7 @@ $ sno commit -m "Updated stadium usage attribute for the Sno usage tutorial."
 Your change has now been saved in the history of your repository. Running `status` will show the new 'clean' state of your working copy:
 
 ```console
-$ sno status
+$ kart status
 On branch master
 
 Nothing to commit, working copy clean
@@ -134,30 +134,30 @@ Nothing to commit, working copy clean
 
 ## Resetting Changes
 
-Sno provides a simple method to undo the changes you've made since your last commit, called `reset`.
+Kart provides a simple method to undo the changes you've made since your last commit, called `reset`.
 
 Switch back to your QGIS window. Toggle editing back on, select a large number of features and delete them. Toggle editing off in QGIS, saving the QGIS layer edits when prompted.
 
 ![](assets/basic-tutorial-3.png)
 
-Now run `sno status` to see the effect of your edit on the working copy data:
+Now run `kart status` to see the effect of your edit on the working copy data:
 
 ```console
-$ sno status
+$ kart status
 On branch master
 
 Changes in working copy:
-  (use "sno commit" to commit)
-  (use "sno reset" to discard changes)
+  (use "kart commit" to commit)
+  (use "kart reset" to discard changes)
 
   wellington_building_outlines/
     deleted:   199 features
 ```
 
-Rather than save this edit, roll the data back to the previous commit with `sno reset`:
+Rather than save this edit, roll the data back to the previous commit with `kart reset`:
 
 ```console
-$ sno reset
+$ kart reset
 Updating buildings-project.gpkg ...
 ```
 

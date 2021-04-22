@@ -1,9 +1,9 @@
 Show changes between commits, commit and working tree, etc
 
 ```
-sno diff [options]
-sno diff [options] <commit> [<dataset>[:<pk>]]...
-sno diff [options] <commit>...<commit> [<dataset>[:<pk>]]...
+kart diff [options]
+kart diff [options] <commit> [<dataset>[:<pk>]]...
+kart diff [options] <commit>...<commit> [<dataset>[:<pk>]]...
 ```
 
 ## Flags
@@ -16,7 +16,7 @@ sno diff [options] <commit>...<commit> [<dataset>[:<pk>]]...
 ## JSON output
 ```
 {
-    "sno.diff/v1": {
+    "kart.diff/v1": {
         "<layer_1>": {
             "meta": {...},
             "feature": [...]
@@ -36,7 +36,7 @@ The `meta` object shows which metadata for a particular dataset has changed. The
 
 ```
 {
-    "sno.diff/v1": {
+    "kart.diff/v1": {
         "suburbs": {
             "meta": {
                 "title": {
@@ -50,7 +50,7 @@ The `meta` object shows which metadata for a particular dataset has changed. The
 }
 ```
 
-For more about meta items, see the [meta items](https://github.com/koordinates/sno/wiki/meta-items) page.
+For more about meta items, see the [meta items](https://github.com/koordinates/kart/wiki/meta-items) page.
 
 ### Features
 The `feature` array has the following structure:

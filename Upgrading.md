@@ -1,6 +1,14 @@
-_ℹ️ A reminder that compatibility for Sno 0.x releases (software or repositories) isn't guaranteed, Sno is evolving quickly and things will change. However, we aim to provide the means to upgrade existing repositories between 0.x versions and to 1.0._
+_ℹ️ A reminder that compatibility for Kart 0.x releases (software or repositories) isn't guaranteed, Kart is evolving quickly and things will change. However, we aim to provide the means to upgrade existing repositories between 0.x versions and to 1.0._
 
-## v0.8
+## v0.9 (first "Kart" release)
+
+As of release 0.9, Sno is renamed to Kart.
+
+Newly created repositories will have local config and structure named after `kart` instead of `sno` - for instance, a Kart repo's objects are now hidden inside a `.kart` folder. Existing Sno repos using the older names will continue to be supported going forward. To modify a repo in place to use the `kart` based names instead of the `sno` ones, use `kart upgrade-to-kart PATH`.
+
+Your data, changes, and branch/tag/commit histories will be preserved. Even commit hashes remain unchanged - only the local configuration is changed. 
+
+## v0.8 (last "Sno" release)
 
 As of Sno 0.8, ['Datasets V1'](https://github.com/koordinates/sno/blob/master/docs/DATASETS_v2.md) is no longer supported. Any repositories you have that are still using this format can still be upgraded as described in the v0.5 release, using `sno upgrade /path/to/old-repo /path/to/new-repo`.
 

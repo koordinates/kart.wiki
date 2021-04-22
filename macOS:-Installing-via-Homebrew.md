@@ -1,19 +1,19 @@
-The latest releases of Sno are available on macOS via [Homebrew](https://brew.sh/). Installing this way means you'll automatically receive Sno updates when new releases are made.
+The latest releases of Kart are available on macOS via [Homebrew](https://brew.sh/). Installing this way means you'll automatically receive Kart updates when new releases are made.
 
-### To install Sno
+### To install Kart
 
 ```console
-brew cask install koordinates/sno/sno
+brew cask install koordinates/kart/kart
 ```
 
 ### To force an upgrade to the latest release
 
 ```console
-brew cask upgrade sno
+brew cask upgrade kart
 ```
 
 ### To uninstall
 
 ```console
-brew cask uninstall sno
+brew cask uninstall kart
 ```
