@@ -1,4 +1,17 @@
-Welcome to the Kart documentation. Kart is a tool for applying version control to structured data. These are preview releases of Kart and are subject to rapid change and potentially data corrupting bugs. Use with caution.
+Welcome to the [Kart](https://kartproject.org) documentation. Kart provides distributed version-control
+for geospatial and tabular data.
+
+## Why Kart
+
+  * **Built on Git, works like Git** – uses standard Git repositories and Git-like CLI commands. If you know Git, you’ll feel right at home with Kart.
+  * **Your choice of format** – supports Microsoft SQL Server, PostgreSQL/PostGIS, GeoPackage, with more coming soon.
+  * **Synchronize data** - accurately synchronize datasets between systems in seconds. Kart moves and applies a minimal compressed set of changes.
+  * [And much more...](https://kartproject.org)
+
+## Project Status
+
+Kart is under rapid development and some APIs and data structures are subject to change. While Kart has undergone
+considerable testing there is potential for data corrupting bugs. Please use with caution.
 
 ## Reporting Bugs & Feature Suggestions
 
