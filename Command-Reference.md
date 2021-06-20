@@ -28,9 +28,25 @@ This command imports one or more tables into the kart repository in the working 
 kart import my-data-store.gpkg
 kart import my-data-store.gpkg 2019_08_06_median_waterlevel
 kart import my-data-store.gpkg 2019_08_06_median_waterlevel:waterlevel
-kart import my-data-store.gpkg table_1 table_2 table_3
-kart import postgresql://username:password@hostname/databasename table_1 table_2 table_3
 ```
+
+Data can be imported from any of the following types of databases:
+- GPKG
+- PostgreSQL / PostGIS
+- Microsoft SQL Server
+- MySQL
+- Shapefile
+
+The following syntax examples show how to import from each type of database.
+```
+kart import PATH-TO-FILE.gpkg table_1 table_2 table_3
+kart import postgresql://USERNAME:PASSWORD@HOST/DBNAME/DBSCHEMA table_1 table_2 table_3
+kart import mssql://USERNAME:PASSWORD@HOST/DBNAME/DBSCHEMA table_1 table_2 table_3
+kart import mysql://USERNAME:PASSWORD@HOST/DBNAME/DBSCHEMA table_1 table_2 table_3
+kart import PATH-TO-FILE.shp
+```
+
+You can also specify `--all-tables` to import all tables from a particular datasource.
 
 ### Clone Existing Repositories
 
@@ -48,18 +64,22 @@ A **working copy** is a snapshot of the data contained in the repository. The wo
 Kart supports different types of working copy, but a Kart repository can only have one type of working copy at a time. The supported types are currently:
 * [GeoPackage](https://www.geopackage.org/)
 * [PostGIS](https://postgis.net/)
+* [SQL Server](https://www.microsoft.com/sql-server/)
+* [My SQL](https://www.mysql.com/)
 
 ### Creating different types of Working Copy
 
 You can choose the type of working copy you want during an init or clone operation, eg:
 
 * `kart init --workingcopy=PATH.gpkg`
-* `kart init --workingcopy=postgresql://HOST/DBNAME/DBSCHEMA`
+* `kart init --workingcopy=postgresql://USERNAME:PASSWORD@HOST/DBNAME/DBSCHEMA`
+* `kart init --workingcopy=mssql://USERNAME:PASSWORD@HOST/DBNAME/DBSCHEMA`
+* `kart init --workingcopy=mysql://USERNAME:PASSWORD@HOST/DBNAME`
 
 Or you can change working copy type in an existing repository using `kart create-workingcopy`:
 
 * `kart create-workingcopy PATH.gpkg`
-* `kart create-workingcopy postgresql://HOST/DBNAME/DBSCHEMA`
+* ... and so on.
 
 ### Query the State of a Working Copy
 
