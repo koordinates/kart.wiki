@@ -31,11 +31,11 @@ kart import my-data-store.gpkg 2019_08_06_median_waterlevel:waterlevel
 ```
 
 Data can be imported from any of the following types of databases:
-- GPKG
-- PostgreSQL / PostGIS
-- Microsoft SQL Server
-- MySQL
-- Shapefile
+* [GeoPackage](https://www.geopackage.org/)
+* [PostGIS](https://postgis.net/)
+* [SQL Server](https://www.microsoft.com/sql-server/)
+* [My SQL](https://www.mysql.com/)
+* [Shapefiles](https://doc.arcgis.com/en/arcgis-online/reference/shapefiles.htm)
 
 The following syntax examples show how to import from each type of database.
 ```
@@ -79,7 +79,8 @@ You can choose the type of working copy you want during an init or clone operati
 Or you can change working copy type in an existing repository using `kart create-workingcopy`:
 
 * `kart create-workingcopy PATH.gpkg`
-* ... and so on.
+
+... and so on.
 
 ### Query the State of a Working Copy
 
