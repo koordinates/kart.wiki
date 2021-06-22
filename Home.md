@@ -4,7 +4,7 @@ for geospatial and tabular data.
 ## Why Kart
 
   * **Built on Git, works like Git** – uses standard Git repositories and Git-like CLI commands. If you know Git, you’ll feel right at home with Kart.
-  * **Your choice of format** – supports Microsoft SQL Server, PostgreSQL/PostGIS, GeoPackage, with more coming soon.
+  * **Your choice of format** – supports Microsoft SQL Server, PostgreSQL/PostGIS, MySQL and GeoPackage, with more coming soon.
   * **Synchronize data** - accurately synchronize datasets between systems in seconds. Kart moves and applies a minimal compressed set of changes.
   * [And much more...](https://kartproject.org)
 
@@ -25,6 +25,15 @@ Please include any relevant system information (e.g. operating system) and Kart 
 
   * [Kart Quick Guide](Quick-Guide)
   * [Command Reference](Command-Reference)
+
+## Formats
+
+The following pages specify handling for specific working copy formats:
+
+  * [GeoPackage](https://github.com/koordinates/kart/blob/master/docs/GPKG_WC.md)
+  * [PostgreSQL](https://github.com/koordinates/kart/blob/master/docs/POSTGIS_WC.md)
+  * [Microsoft SQL Server](https://github.com/koordinates/kart/blob/master/docs/SQL_SERVER_WC.md)
+  * [MySQL](https://github.com/koordinates/kart/blob/master/docs/MYSQL_WC.md)
 
 ## Tutorials
 
