@@ -1,5 +1,3 @@
-This page is incomplete.
-
 Here are some example meta items.
 ```
 {
@@ -42,11 +40,11 @@ Here are some example meta items.
 }
 ```
 
-The possibility meta items are named:
+The possible meta items are named:
 - `title`
 - `description`
 - `schema.json`
 - `crs/<some-identifier>.wkt`
-- `metadata/dataset.json`
+- `metadata.xml`
 
-This is subject to change in future versions of Kart as we support other types of metadata.
+For a more complete specification, see Kart's [Datasets V3](https://github.com/koordinates/kart/blob/master/docs/DATASETS_v3.md) documentation.
