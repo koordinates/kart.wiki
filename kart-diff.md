@@ -61,7 +61,7 @@ The `feature` array has the following structure:
     {"-": {<old-feature_3>}}                            # existing feature deleted  (DELETE)
 ]
 ```
-Each of the objects inside the featureChanges array represents a change, where a feature has been added, modified, or deleted. There could be any number of these changes.
+Each of the objects inside the feature array represents a change, where a feature has been added, modified, or deleted. There could be any number of these changes.
 
 #### Feature objects
 The features are simply JSON objects with a key and value for each field. For example:
