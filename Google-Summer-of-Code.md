@@ -4,7 +4,7 @@ Download Kart, follow the tutorial, and start exploring with your own datasets. 
 
 Start communicating with the developers — start a [discussion](https://github.com/koordinates/kart/discussions) or explore the [issue tracker](https://github.com/koordinates/kart/issues) to see the current topics we've been focussing on. 
 
-Have a look through the 2022 ideas list and see whether any of the proposed ideas interest you.
+Have a look through the [ideas list](#ideas-list) and see whether any of the proposed ideas interest you.
 
 ## How to Apply
 
@@ -16,7 +16,7 @@ Have a look through the 2022 ideas list and see whether any of the proposed idea
 
     > 💡 Communication is probably the most important part of the application process. Talk to the mentors and other developers, listen when they give you advice, and demonstrate that you've understood by incorporating their feedback into what you're proposing. If your mentors tell you that a project idea won't work for them, you're probably not going to get accepted unless you change it.
 
-## Application Template
+### Application Template
 
 An ideal application will contain 5 things:
 
@@ -25,6 +25,22 @@ An ideal application will contain 5 things:
 3. Link to a code contribution you have made/proposed to Kart. If you've made some contributions to other open source projects that you're proud of please link to them too.
 4. Information about your proposed project. This should be fairly detailed and include a timeline.
 5. Information about other commitments that might affect your ability to work during the GSoC period. (exams, classes, holidays, other jobs, weddings, etc.) We can work around a lot of things, but it helps to know in advance.
+
+# Ideas List
+
+This is our current ideas list for 2022. Remember, you're welcome to propose your own idea, but you need to [start a discussion](https://github.com/koordinates/kart/discussions) with the mentors **before** submitting so we can all make sure it has the best chance of being accepted. Keep checking back, this list will evolve as we go along.
+
+### Kart CLI Help Improvements
+
+* Project Size: Medium (175h)
+* Mentors: TBC
+* Skills needed: Python
+
+Kart could do better to support CLI users as they interact with the commands and the data in their repositories. Adding tab completion so it works smoothly and consistently for Kart commands and their options would make this better. Then expanding that further so datasets, branches, tags, files, metadata, features, and other context-relevant information is also presented where appropriate. Kart currently doesn't have a means of building or exposing man-style documentation — establishing such a framework the project can build upon would also fit into this project (eg: via `kart x --help`). This should be cross-platform as much as possible, supporting bash/Zsh/fish/etc as well as PowerShell on Windows.
+
+### Attachments Support
+
+### OGC Features API Support
 
 ---
 🤍  _Some of the content on this page was originally sourced from the fine folks at [Python Summer of Code](https://python-gsoc.org/) and their documentation (CC-BY)._
