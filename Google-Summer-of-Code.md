@@ -65,7 +65,7 @@ Kart enables version control of vector or tabular datasets, just as Git enables 
 
 ### Multi-version Spatial Indexing
 
-* Project Size: Medium (175h) or Large (350h)
+* Project Size: Medium (175h)
 * Mentors: @craigds, @rcoup
 * Skills needed: Python, C/C++ 
 
