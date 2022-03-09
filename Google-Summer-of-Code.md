@@ -65,11 +65,11 @@ Kart enables version control of vector or tabular datasets, just as Git enables 
 
 ### Multi-version Spatial Indexing
 
-* Project Size: Medium (175h)
+* Project Size: Medium (175h) or Large (350h)
 * Mentors: @craigds, @rcoup
 * Skills needed: Python, C/C++ 
 
-Being able to serve and consume data directly from Kart repositories is a key goal of the project. To that end, being able to very quickly query data spatially is important. Typically an [R-tree](https://en.wikipedia.org/wiki/R-tree) or one of the variants is used to do this, but this applies to a static dataset — in Kart's case we have versions, and each commit should not require a new index to be queried efficiently. One option for implementing this is to use a multi-version R-tree index (eg: MVR-tree/PPR-tree or others) which can reuse the same index for different commits. The project would aim to select and integrate an appropriate spatial index into Kart (eg: building on [libspatialindex](https://libspatialindex.org) or other implementations), including support for updating the index robustly, deal with coordinate reference systems, and implement robust and high performance querying. The spatial indexing will be the basis of other future features of Kart.
+Being able to serve and consume data directly from Kart repositories is a key goal of the project. To that end, being able to very quickly query data spatially is important. Typically an [R-tree](https://en.wikipedia.org/wiki/R-tree) or one of the variants is used to do this, but this applies to a static dataset — in Kart's case we have versions, and each commit should not require a new index to be queried efficiently. One option for implementing this is to use a multi-version R-tree index (eg: MVR-tree/PPR-tree or others) which can reuse the same index for different commits. The project would aim to select and integrate an appropriate spatial index into Kart (eg: building on [libspatialindex](https://libspatialindex.org) or other implementations), including support for updating the index robustly, deal with coordinate reference systems, and implement stable and high performance querying. The spatial indexing will be the basis of other future features of Kart.
 
 ### Simple Repository Hosting
 
