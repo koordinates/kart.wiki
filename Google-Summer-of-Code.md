@@ -1,6 +1,6 @@
 ## Getting Started
 
-Download Kart, follow the tutorial, and start exploring with your own datasets. If you find any bugs, [report them](https://github.com/koordinates/kart/issues), and maybe try to fix them? It's a good way to learn how the project works. We'd definitely welcome suggestions to improve the help or documentation too.
+Download Kart, follow the tutorial, and start exploring with your own datasets. If you find any bugs, [report them](https://github.com/koordinates/kart/issues), and maybe [install the development version of Kart](https://github.com/koordinates/kart/blob/master/CONTRIBUTING.md) and try a fix? It's a good way to learn how the project works. We'd definitely welcome any suggestions to improve the help or documentation too.
 
 Start communicating with the developers — start a [discussion](https://github.com/koordinates/kart/discussions) or explore the [issue tracker](https://github.com/koordinates/kart/issues) to see the current topics we've been focussing on. 
 
