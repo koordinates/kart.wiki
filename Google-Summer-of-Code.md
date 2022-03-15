@@ -2,14 +2,14 @@
 
 [Download Kart](https://github.com/koordinates/kart/releases), follow the [tutorial](https://github.com/koordinates/kart/wiki/Basic-Usage-Tutorial), and start exploring with your own datasets. If you find any bugs, [report them](https://github.com/koordinates/kart/issues), and maybe [install the development version of Kart](https://github.com/koordinates/kart/blob/master/CONTRIBUTING.md) and try a fix? It's a good way to learn how the project works. We'd definitely welcome any suggestions to improve the help or documentation too.
 
-Start communicating with the developers — start a [discussion](https://github.com/koordinates/kart/discussions) or explore the [issue tracker](https://github.com/koordinates/kart/issues) to see the current topics we've been focussing on. 
+Start communicating with the developers — start a [discussion](https://github.com/koordinates/kart/discussions/categories/google-soc-sod) or explore the [issue tracker](https://github.com/koordinates/kart/issues) to see the current topics we've been focussing on. 
 
 Have a look through the [ideas list](#ideas-list) and see whether any of the proposed ideas interest you.
 
 ## How to Apply
 
 1. Read the links and instructions given on this page. We've tried to give you all the information you need to be an awesome GSoC applicant.
-2. Start a discussion and talk with your prospective mentor about what they expect of GSoC applicants. They can help you refine your project ideas. Listening to the mentors' recommendations is very important at this stage! As part of your proposal we expect you to research possible solutions, and plan "how" your solution will fit together - we have some general ideas but this is your project & proposal.
+2. [Start a discussion](https://github.com/koordinates/kart/discussions/new?category=google-soc-sod) and talk with your prospective mentor about what they expect of GSoC applicants. They can help you refine your project idea and get a plan together. Listening to the mentors' recommendations is very important at this stage! As part of your proposal we expect you to research possible solutions, and plan "how" your solution will fit together - we have some general ideas but this is your project & proposal.
 3. Usually we expect GSoC contributors to fix a bug or make an improvement, and have made a pull request to Kart. Your code doesn't have to be accepted and merged, but it does have to be visible to the public and it does have to be your own work.
 4. Write your application (with help from your mentors!) The application template is available [here](#application-template). All applications must go through [Google's application system](https://summerofcode.withgoogle.com/); we can't accept any application unless it is submitted there. Make it easy for your mentors to give you feedback. If you're using Google Docs, enable comments and submit a "draft" (we can't see the "final" versions until applications close). If you're using a format that doesn't accept comments, make sure your email is on the document and don't forget to check for feedback!
 5. Submit your application to Google before the deadline. Google does not extend this deadline, so it's best to be prepared early. You can keep editing your application up until the deadline.
