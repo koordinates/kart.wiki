@@ -79,4 +79,23 @@ Being able to serve and consume data directly from Kart repositories is a key go
 
 Make it easy for people to host Kart repositories on their own infrastructure by establishing best-practises, tools, and guidelines. Kart datasets can be large, so configuring Git well to host Kart repositories efficiently is important. In addition, Kart supports server-side spatial filtered clones, but this requires indexing when pushes are received. And as repositories are updated, maintenance needs to be run on them to keep them working efficiently. The project would be to make all these pieces work well together, and designing and coding a Docker setup for a [Gitolite](https://gitolite.com/gitolite/index.html) (or similar) configuration with Kart which can be used to host Kart repositories via SSH or for users to build further on for their own needs.
 
+### Add more working copy types
+
+* Project Size: Medium (175h)
+* Mentors: [@olsen232](https://github.com/olsen232)
+* Skills needed: Python, Git
+
+Kart stores database rows internally in a JSON-like format, which it can then check-out into working copies that are database tables in any of the following databases: Geopackage, PostgreSQL, Microsoft SQL Server, or MySQL (with a focus on making sure that geospatial data is supported). This project is to add support for Kart to check-out the same data into a working copy in one of the following formats: 
+- Esri Shapefile
+- GeoJSON
+- CSV (Comma separated value)
+
+Implementing one of these types of working copies will involve the three main areas:
+
+- Firstly, simply adapting all of the data types Kart supports from Kart's native format to and from the working copy format.
+- Secondly, working around the lack of triggers in these filetypes (all existing working copy formats use triggers to track user edits, which makes generating working-copy diffs much more efficient).
+- Thirdly, working around any missing features in the target format, including suppressing diffs that are not user-desired edits but are only due to limitations in the target format.
+
+Of the three areas, the challenges involved in this third area will depend the most on the working copy type chosen - some research upfront to work out what is involved for each type could inform your choice of which working copy type to begin implementing.
+
 ---
